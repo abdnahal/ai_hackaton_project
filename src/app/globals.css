@@ -1,0 +1,186 @@
+:root {
+  --background: 240 10% 4%;
+  --foreground: 0 0% 98%;
+
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 98%;
+
+  --primary: 252 59% 48%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 240 4% 16%;
+  --secondary-foreground: 0 0% 98%;
+
+  --accent: 252 59% 48%;
+  --accent-foreground: 0 0% 98%;
+
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 65%;
+
+  --destructive: 0 84% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 240 4% 16%;
+  --input: 240 4% 16%;
+  --ring: 252 59% 48%;
+
+  --radius: 1rem;
+
+  --gradient-start: #ffffff;
+  --gradient-end: #a78bfa;
+}
+
+.light {
+  --background: 240 10% 98%;
+  --foreground: 240 10% 4%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 4%;
+
+  --primary: 252 59% 48%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 240 5% 90%;
+  --secondary-foreground: 240 10% 4%;
+
+  --accent: 252 59% 48%;
+  --accent-foreground: 0 0% 100%;
+
+  --muted: 240 5% 90%;
+  --muted-foreground: 240 4% 46%;
+
+  --destructive: 0 84% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 252 59% 48%;
+
+  --gradient-start: #1e1b4b;
+  --gradient-end: #4f46e5;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: hsla(var(--card), 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+.light .glass-panel {
+  background: hsla(var(--card), 0.95);
+  box-shadow: 0 10px 50px -10px rgba(0, 0, 0, 0.05);
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.section-padding {
+  padding: 6rem 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--primary)), #8b5cf6);
+  color: white;
+  box-shadow: 0 10px 20px -5px hsla(var(--primary), 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -10px hsla(var(--primary), 0.5);
+  opacity: 0.95;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.btn-outline:hover {
+  background: hsla(var(--foreground), 0.05);
+  border-color: hsl(var(--foreground));
+}
+
+.glass-card {
+  background: hsla(var(--background), 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsla(var(--foreground), 0.1);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: hsla(var(--primary), 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #fff, #a78bfa, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .gradient-text {
+  background: linear-gradient(to right, #1e1b4b, #4338ca, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-link:hover {
+  background-color: hsla(var(--primary), 0.1) !important;
+  border-color: hsla(var(--primary), 0.2) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 60vh;
+  background: radial-gradient(circle, hsla(var(--primary), 0.15) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
